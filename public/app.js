@@ -71,6 +71,7 @@
 
   const HOT_COLORS = ['#28e214', '#ff8c00', '#e13535', '#10b1e2', '#e6d200', '#aa00ff', '#304ff1', '#ff007f'];
   const PAD = '12345678'; // numéros des hot cues, comme dans Traktor
+  const padName = (n) => (document.body.dataset.skin === 'rekordbox' ? 'ABCDEFGH' : PAD)[n]; // skin Rekordbox : A à H
 
   async function api(method, url, body) {
     const res = await fetch(url, { method, headers: { 'X-Lang': window.I18N ? window.I18N.lang : 'fr', ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) }, body: body !== undefined ? JSON.stringify(body) : undefined });
@@ -610,9 +611,10 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `pad${c ? ' set' : ''}${c && c.kind === 'loop' ? ' loop' : ''}`;
-        b.textContent = PAD[n];
+        b.textContent = padName(n);
+        if (c) b.dataset.t = fmt(c.start).padStart(5, '0'); // temps du hot cue (affiché par le skin Rekordbox)
         if (c) { b.style.background = c.color || HOT_COLORS[n]; b.style.setProperty('--pad', c.color || HOT_COLORS[n]); }
-        b.title = c ? `${t(c.kind === 'loop' ? 'Hot loop {pad} à {time}' : 'Hot cue {pad} à {time}', { pad: PAD[n], time: fmt(c.start, true) })}${c.name ? ` « ${c.name} »` : ''}${t(' — Maj+clic ou clic droit : effacer')}` : t('Hot cue {pad} : clic pour poser (pendant une loop : hot loop)', { pad: PAD[n] });
+        b.title = c ? `${t(c.kind === 'loop' ? 'Hot loop {pad} à {time}' : 'Hot cue {pad} à {time}', { pad: padName(n), time: fmt(c.start, true) })}${c.name ? ` « ${c.name} »` : ''}${t(' — Maj+clic ou clic droit : effacer')}` : t('Hot cue {pad} : clic pour poser (pendant une loop : hot loop)', { pad: padName(n) });
         b.addEventListener('click', (ev) => this.padClick(n, ev));
         b.addEventListener('contextmenu', (ev) => { ev.preventDefault(); this.padClick(n, ev); });
         if (c) { // corbeille au coin (en plus de Maj+clic / clic droit) : efface le hot cue / hot loop
@@ -987,7 +989,7 @@
         const cc = cueColor(c);
         g.fillStyle = cc; g.fillRect(Math.round(x), 0, 2 * dpr, h);
         g.fillRect(Math.round(x), 0, 13 * dpr, 13 * dpr); // drapeau
-        g.fillStyle = '#111'; g.fillText(c.num >= 0 ? PAD[c.num] : (c.kind === 'loop' ? '⟲' : '♦'), x + 3 * dpr, 10 * dpr);
+        g.fillStyle = '#111'; g.fillText(c.num >= 0 ? padName(c.num) : (c.kind === 'loop' ? '⟲' : '♦'), x + 3 * dpr, 10 * dpr);
         if (c.name) { g.fillStyle = cc; g.fillText(c.name, x + 16 * dpr, 10 * dpr); }
       }
       if (!d.playing && Number.isFinite(d.mainCue)) { const x = ((d.mainCue - t0) / span) * w; g.fillStyle = '#e6b422'; g.fillRect(Math.round(x), h - 6 * dpr, 2 * dpr, 6 * dpr); }
@@ -1128,15 +1130,18 @@
     draw();
   }
 
-  const SKINS = { base: 'Base', analog: 'Analog', rotary: 'Rotary', pionarr: 'Pionarr', xonarr: 'Xonarr', technicarr: 'Technicarr' };
+  const SKINS = { base: 'Base', analog: 'Analog', rotary: 'Rotary', pionarr: 'Pionarr', xonarr: 'Xonarr', technicarr: 'Technicarr', rekordbox: 'Rekordarr' };
   const HW_SKINS = ['pionarr', 'xonarr', 'technicarr']; // skins « matériel » : façades dessinées (public/hwskin.js) posées sur le même moteur
   function applySkin(name) {
     if (!SKINS[name]) name = 'base';
     document.body.dataset.skin = name;
     if (window.fadarrHw) { if (HW_SKINS.includes(name)) window.fadarrHw.mount(name).catch((e) => { toast(e.message, 'error'); applySkin('base'); }); else window.fadarrHw.unmount(); }
+    // skin Rekordbox : même page, decks réorganisés (public/rekordbox.js) ; hot cues nommés A à H
+    if (window.fadarrRb) { if (name === 'rekordbox') window.fadarrRb.mount(); else window.fadarrRb.unmount(); }
+    for (const d of Object.values(decks)) d.renderPads(); // (bindMixer tourne après la création des decks)
     $$('.mixer .knob input').forEach((i) => i._draw && i._draw());
     $('#skin').value = name;
-    $('#mx-skin-name').textContent = name === 'base' ? '' : name === 'rotary' ? 'ROTARY MIXER' : SKINS[name].toUpperCase();
+    $('#mx-skin-name').textContent = name === 'base' || name === 'rekordbox' ? '' : name === 'rotary' ? 'ROTARY MIXER' : SKINS[name].toUpperCase();
     // une table rotative n'a pas de crossfader : on le remet au centre pour ne couper aucune voie
     if (name === 'rotary') { const x = $('#xfader'); if (Number(x.value) !== 0) { x.value = 0; xf.value = 0; applyCrossfader(); } }
     try { localStorage.setItem('fadarr-skin', name); } catch (e) { /* stockage indisponible : valable pour cette visite */ }
@@ -2619,8 +2624,9 @@
   requestAnimationFrame(frame);
   window.fadarr = { decks, library }; // pour le débogage dans la console
   // pour les skins matériel (public/hwskin.js) : même moteur, autre façade
-  window.fadarrApp = { decks, library, soundColor, local, fmt, showKey, keyColor, t, toast, HOT_COLORS, PAD, get refDeck() { return refDeck; }, applySkin,
+  window.fadarrApp = { decks, library, soundColor, local, fmt, showKey, keyColor, t, toast, HOT_COLORS, PAD, get refDeck() { return refDeck; }, setRefDeck(d) { refDeck = d; library.renderRows(); }, applySkin,
     audio,
     get xfAssign() { return { ...xfAssign }; }, setXfAssign(id, v) { xfAssign[id] = v; applyCrossfader(); } };
   if (HW_SKINS.includes(document.body.dataset.skin) && window.fadarrHw) window.fadarrHw.mount(document.body.dataset.skin).catch(() => applySkin('base'));
+  if (document.body.dataset.skin === 'rekordbox' && window.fadarrRb) window.fadarrRb.mount();
 })();

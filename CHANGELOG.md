@@ -3,6 +3,20 @@
 Toutes les versions notables de fadarr. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/),
 versions en [SemVer](https://semver.org/lang/fr/). / All notable changes; English summary under each entry.
 
+## [0.17.0] — 2026-11-27
+### Ajouté
+- **Skin « Rekordarr »** (menu Skin, `public/rekordbox.js`) : la disposition 2 decks horizontale d'un logiciel de préparation.
+  Les deux formes d'onde zoomées l'une sous l'autre sur toute la largeur, avec les mesures restantes en haut à droite ;
+  sous chacune, un bandeau par deck (numéro, titre, artiste, BPM, tonalité, temps restant au dixième qui clignote en rouge
+  sous 30 s, temps écoulé, BEAT SYNC, MASTER pour choisir le deck de référence), la vue d'ensemble, puis le panneau de jeu :
+  hot cues **A à H** en 4 × 2 avec leur temps, taille de loop ◀ ▶ (1/8 à 32 temps), IN / OUT / LOOP / RELOOP, BEAT JUMP,
+  CUE et PLAY ronds, **jog** (anneau de position, repère qui tourne, BPM et tempo ; glisser à l'arrêt pour se déplacer,
+  en lecture pour pousser ou freiner), Q et fader de tempo. Bibliothèque assortie (sélection bleue, morceaux chargés en vert).
+  Rien n'est dupliqué : les canvas, pads et boutons du deck sont déplacés, et remis en place en quittant le skin.
+  Aucun logo ni élément graphique de marque.
+
+*EN: new Rekordarr look — Rekordbox-style 2-deck horizontal layout (stacked waveforms, A–H hot cues with times, loop / beat jump, jog display).*
+
 ## [0.16.0] — 2026-11-05
 ### Ajouté
 - **Skin « Technicarr + Xonarr »** : deux platines vinyle à entraînement direct (dessin et physique de la maquette

@@ -727,3 +727,153 @@ body.hw section.decks { display: none; }
 .tt-clock { cursor: pointer; }
 .tt-over { grid-column: 1 / -1; position: relative; height: 100%; border-radius: calc(4px * var(--s)); overflow: hidden; background: #050506; }
 .tt-over canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+
+/* =====================================================================
+   SKIN « REKORDBOX » (public/rekordbox.js) : 2 decks horizontaux, formes d'onde empilées en haut, bandeaux d'infos,
+   hot cues A à H en 4 × 2, jog rond avec BPM. Idées de disposition seulement : aucun logo ni graphisme de Pioneer DJ.
+   ===================================================================== */
+body[data-skin="rekordbox"] {
+  --bg: #0d0d0d; --panel: #161616; --panel2: #222; --line: #000; --text: #e4e4e4; --muted: #8a8a8a;
+  --acc: #1a8cff; --acc-ink: #fff; --sel: #1c4f8f; --a: #3ea6ff; --b: #ff9f1c; --lime: #2fd15a;
+  --wf-lo: #2a62ff; --wf-mi: #f5a524; --wf-hi: #ffffff;
+  font-family: Arial, "Helvetica Neue", Helvetica, system-ui, sans-serif;
+}
+body[data-skin="rekordbox"] .top { background: #0a0a0a; }
+body[data-skin="rekordbox"] .btn.accent { background: #1a6fd6; border-color: #1a6fd6; }
+
+/* --- disposition des decks --- */
+body.rb .decks { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); background: #000; gap: 1px; }
+body.rb .deck { background: #131313; padding: 0; border: 0; }
+body.rb .deck.playing { box-shadow: none; }
+body.rb .deck-body { gap: 0; height: 100%; }
+body.rb .rb-perf { flex: 1; }
+body.rb .rb-pads .pads { grid-auto-rows: 46px; }
+body.rb .deck-top, body.rb .syncrow, body.rb .wave-row, body.rb .deck-row.transport { display: none; }
+
+/* formes d'onde zoomées : l'une sous l'autre, sur toute la largeur */
+.rb-waves { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 1px; background: #000; }
+.rb-wv { position: relative; }
+body.rb .rb-wv canvas.wave-zoom { height: 76px; background: #050505; }
+.rb-wv-n { position: absolute; left: 5px; top: 4px; width: 15px; height: 15px; display: grid; place-items: center; font: 700 10px/1 Arial, sans-serif; color: #000; background: var(--a); border-radius: 1px; pointer-events: none; }
+.rb-wv-b .rb-wv-n { background: var(--b); }
+.rb-bars { position: absolute; right: 8px; top: 3px; font: 700 12px/1 Arial, sans-serif; color: #5aa9ff; pointer-events: none; font-variant-numeric: tabular-nums; text-shadow: 0 0 3px #000; }
+
+/* bandeau d'infos du morceau */
+.rb-head { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 4px 6px 4px 4px; height: 48px; background: #181818; border-bottom: 1px solid #000; }
+.rb-num { align-self: start; width: 16px; height: 16px; display: grid; place-items: center; font: 700 10px/1 Arial, sans-serif; background: #2c2c2c; color: #ddd; }
+.deck.playing .rb-num { background: var(--c); color: #000; }
+.rb-art { width: 38px; height: 38px; background: radial-gradient(circle, #111 0 3px, #555 3.5px 5px, #1c1c1c 5.5px 13px, #2a2a2a 13.5px 14px, #1c1c1c 14.5px), #0c0c0c; border: 1px solid #2c2c2c; }
+.rb-tt { min-width: 0; line-height: 1.2; }
+.rb-title { font-size: 15px; color: #f2f2f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-sub { display: flex; gap: 14px; font-size: 12px; color: #a9a9a9; white-space: nowrap; min-width: 0; }
+.rb-artist { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rb-bk { display: flex; gap: 6px; flex: none; color: #cfcfcf; font-variant-numeric: tabular-nums; }
+.rb-bk b { font-weight: 400; }
+.rb-times { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+.rb-rem { font: 400 21px/1 Arial, sans-serif; color: #f2f2f2; letter-spacing: .01em; }
+.rb-rem.warn { color: #ff4a4a; animation: rb-blink .8s steps(1) infinite; }
+.rb-el { font-size: 14px; color: #bdbdbd; }
+.rb-btns { display: grid; grid-template-columns: auto auto; gap: 3px; }
+.rb-b { border: 1px solid #333; background: #202020; color: #bdbdbd; border-radius: 2px; font: 700 9.5px/1.05 Arial, sans-serif; letter-spacing: .02em; padding: 3px 6px; cursor: pointer; min-height: 22px; }
+.rb-b:hover { border-color: #555; color: #fff; }
+.rb-sync.on { background: #1a6fd6; border-color: #1a6fd6; color: #fff; }
+.rb-master { align-self: stretch; }
+.rb-master.on { color: #ff9f1c; border-color: #ff9f1c; }
+
+/* vue d'ensemble */
+body.rb canvas.wave-over { height: 32px; background: #0a0a0a; border-bottom: 1px solid #000; }
+
+/* panneau de jeu : hot cues · loop · CUE / PLAY · jog · tempo */
+.rb-perf { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto auto; align-items: center; gap: 10px; padding: 7px 8px 5px; background: #141414; }
+.rb-lab { margin-top: 3px; font: 700 9px/1 Arial, sans-serif; color: #7c7c7c; letter-spacing: .06em; }
+body.rb .rb-pads .pads { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+body.rb .pad { height: auto; min-height: 38px; padding: 3px 6px; border: 1px solid #2a2c30; border-radius: 1px; background: #1c1d20 !important; color: #5e5e5e; font: 700 11px/1 Arial, sans-serif; text-align: left; display: flex; align-items: flex-start; box-shadow: none !important; text-shadow: none; }
+body.rb .pad.set { color: var(--pad) !important; border-color: #303236; box-shadow: inset 3px 0 0 var(--pad) !important; padding-left: 8px; }
+body.rb .pad::before { content: attr(data-t); position: absolute; left: 8px; bottom: 5px; font: 400 12px/1 Arial, sans-serif; color: #e8e8e8; font-variant-numeric: tabular-nums; }
+body.rb .pad:hover { border-color: #4a4d52; }
+body.rb .pad.hit { background: #2a2c30 !important; }
+body.rb .pad.loop::after { top: 3px; right: 5px; color: var(--pad); }
+body.rb .pad-x { left: auto; right: 0; top: auto; bottom: 0; border-radius: 0; border-top-left-radius: 3px; }
+.rb-loop { display: flex; flex-direction: column; gap: 3px; align-items: stretch; }
+.rb-lrow { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.rb-loop .rb-b { min-width: 44px; }
+.rb-lsz { display: grid; grid-template-columns: 22px 1fr 22px; align-items: center; background: #0c0c0c; border: 1px solid #2a2a2a; height: 24px; }
+.rb-lsz .rb-b { border: 0; background: transparent; min-height: 0; padding: 0; min-width: 0; color: #9a9a9a; font-size: 9px; height: 100%; }
+.rb-beats { text-align: center; font: 400 15px/1 Arial, sans-serif; color: #f2f2f2; font-variant-numeric: tabular-nums; }
+.rb-auto.on, .rb-reloop.on { background: #ff9f1c; border-color: #ff9f1c; color: #111; }
+.rb-b[data-l="in"].armed { border-color: #ff9f1c; color: #ff9f1c; }
+.rb-tr { display: flex; flex-direction: column; gap: 10px; }
+body.rb .rb-tr .tbtn { width: 40px; height: 40px; min-width: 0; padding: 0; border-radius: 50%; background: #18191c; border: 2px solid #3a3d42; font: 700 11px/1 Arial, sans-serif; color: #ddd; box-shadow: none !important; display: grid; place-items: center; }
+body.rb .rb-tr .tbtn.cue { border-color: #f0901e; color: #f0901e; }
+body.rb .rb-tr .tbtn.play { border-color: #2fd15a; color: #2fd15a; font-size: 13px; }
+body.rb .rb-tr .tbtn.play.on { background: #2fd15a; color: #0b0b0b; }
+body.rb .rb-tr .tbtn.cue:active { background: #f0901e; color: #111; }
+body.rb .rb-tr .tbtn.blink { animation: rb-blink 1s steps(1) infinite; }
+@keyframes rb-blink { 50% { opacity: .35; } }
+.rb-jog { position: relative; width: 124px; height: 124px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rb-jog.grab { cursor: grabbing; }
+.rb-jog canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border-radius: 50%; cursor: inherit; }
+.rb-jt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; line-height: 1.1; font-family: Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.rb-jlab { font-size: 8px; color: #7c7c7c; letter-spacing: .08em; }
+.rb-jbpm { font-size: 23px; font-weight: 400; color: #f4f4f4; }
+.rb-jpct { font-size: 10px; color: #c8c8c8; }
+.rb-jrange { font-size: 9px; color: #7c7c7c; }
+.rb-side { display: flex; flex-direction: column; align-items: center; gap: 4px; align-self: stretch; }
+.rb-q.on { color: #ff4a4a; border-color: #ff4a4a; }
+body.rb .rb-side .deck-side { flex: 1; width: 38px; background: transparent; }
+body.rb .rb-side .d-pitch { height: auto; flex: 1; min-height: 50px; accent-color: #9a9a9a; }
+
+/* outils de grille et memory cues : ligne discrète en bas */
+body.rb .deck-row.grid { padding: 3px 8px; background: #111; border-top: 1px solid #000; }
+body.rb .deck-row.grid .lbtn { height: 20px; background: #1d1d1d; border: 1px solid #2c2c2c; border-radius: 2px; font-size: 10.5px; }
+body.rb .deck-row.grid .lbtn.q { display: none; } /* Q est à côté du jog */
+body.rb .memlist { padding: 0 8px 4px; background: #111; }
+body.rb .memlist:empty { display: none; }
+
+/* mixeur : même disposition compacte que le thème par défaut, gris neutre, anneaux bleus */
+body[data-skin="rekordbox"] .mixer {
+  --mx-bg: #141414; --kn-body: radial-gradient(circle at 50% 40%, #3a3a3a, #1a1a1a 70%); --kn-arc: #1a8cff; --kn-track: #2b2b2b; --fd-track: #2a2a2a;
+  --fd-cap: linear-gradient(#d0d0d0, #8a8a8a); --fd-line: #333; --meter-off: #1d1d1d;
+  border: 0; border-radius: 0; width: 240px; padding: 6px 10px 8px;
+}
+body[data-skin="rekordbox"] .mx-q { background: #ff9f1c; color: #111; }
+body[data-skin="rekordbox"] .mx-name { display: none; }
+body[data-skin="rekordbox"] .ch { display: grid; grid-template-columns: auto auto; grid-auto-flow: column; grid-template-rows: auto repeat(5, auto); column-gap: 8px; row-gap: 2px; align-items: center; }
+body[data-skin="rekordbox"] .ch .lab { grid-column: 1 / 3; justify-self: center; }
+body[data-skin="rekordbox"] .ch .k-vol { display: none; }
+body[data-skin="rekordbox"] .ch .fader-wrap { grid-row: 2 / 7; height: 150px; align-self: stretch; }
+body[data-skin="rekordbox"] .ch[data-ch="A"] .knob { grid-column: 1; }
+body[data-skin="rekordbox"] .ch[data-ch="A"] .fader-wrap { grid-column: 2; }
+body[data-skin="rekordbox"] .ch[data-ch="B"] .knob { grid-column: 2; }
+body[data-skin="rekordbox"] .ch[data-ch="B"] .fader-wrap { grid-column: 1; flex-direction: row-reverse; }
+body[data-skin="rekordbox"] .vfader { height: 150px; }
+body[data-skin="rekordbox"] .meter div { background: linear-gradient(to top, #2fd15a 0 70%, #f5c518 70% 88%, #ff3b3b 88%); background-size: 100% 150px; background-position: bottom; }
+body[data-skin="rekordbox"] .k-filter .kn { width: 34px; height: 34px; }
+body[data-skin="rekordbox"] .ch .lab { color: #000; background: var(--a); padding: 0 6px; font-size: 11px; }
+body[data-skin="rekordbox"] .ch[data-ch="B"] .lab { background: var(--b); }
+
+/* bibliothèque : lignes sombres, sélection bleue, morceaux chargés en vert */
+body[data-skin="rekordbox"] .side { background: #121212; }
+body[data-skin="rekordbox"] .node.sel, body[data-skin="rekordbox"] .fav.on { background: var(--sel); }
+body[data-skin="rekordbox"] .list, body[data-skin="rekordbox"] .list-head { background: #151515; }
+body[data-skin="rekordbox"] thead th { background: #1f1f1f; color: #b5b5b5; text-transform: none; letter-spacing: 0; font-size: 12px; border-right: 1px solid #000; }
+body[data-skin="rekordbox"] tbody td { height: 26px; font-size: 13px; }
+body[data-skin="rekordbox"] #tracks tbody tr:nth-child(odd) td { background: #141414; }
+body[data-skin="rekordbox"] #tracks tbody tr:nth-child(even) td { background: #181818; }
+body[data-skin="rekordbox"] #tracks tbody tr:hover td { background: #232323; }
+body[data-skin="rekordbox"] #tracks tbody tr.sel:nth-child(n) td { background: var(--sel); color: #fff; }
+body[data-skin="rekordbox"] tr.loaded-a td, body[data-skin="rekordbox"] tr.loaded-b td { color: #63d84a; }
+body[data-skin="rekordbox"] tr.loaded-a td.ti, body[data-skin="rekordbox"] tr.loaded-b td.ti { color: #63d84a; }
+body[data-skin="rekordbox"] .ld.a { background: var(--a); }
+body[data-skin="rekordbox"] td.ic .pv.on { color: #2fd15a; }
+
+@media (max-width: 1500px) {
+  .rb-perf { gap: 7px; }
+  .rb-jog { width: 100px; height: 100px; }
+  .rb-jbpm { font-size: 17px; }
+  .rb-rem { font-size: 18px; }
+  .rb-art { display: none; }
+  .rb-head { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+}
+@media (max-width: 1100px) { body.rb .mixer { grid-row: 3; } }
+@media (max-width: 700px) { .rb-perf { grid-template-columns: 1fr auto auto; } .rb-loop, .rb-side { display: none; } }
