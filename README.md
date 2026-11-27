@@ -66,15 +66,15 @@ Practise on the gear you will play on: the same engine, several faces (Skin menu
 
 ![Xonarr + Deckarr](docs/look-xonarr.jpg)
 
+*Xonarr + Deckarr: 4-band EQ, two VCF filters (HPF / BPF / LPF, resonance, frequency, crunch) assigned per channel, X / OFF / Y crossfader assign.*
+
 ![Technicarr + Xonarr](docs/look-technicarr.jpg)
+
+*Technicarr + Xonarr: real vinyl handling — START · STOP with motor spin-up and brake, drop the needle anywhere, CUE lever, scratch the record forwards and backwards, ±8 / ±16 pitch (+ towards you), 33 / 45, strobe dots, crackle. Hot cues and SYNC still work (the arm jumps).*
 
 ![Rekordarr](docs/look-rekordarr.jpg)
 
 *Rekordarr: the 2-deck layout of a prep software — both zoomed waveforms stacked full width (bars left at the top right), a header per deck (remaining time to the tenth, elapsed, BEAT SYNC, MASTER), hot cues A to H with their times, loop / beat jump with adjustable size, round CUE and PLAY, a jog showing BPM and tempo (drag to move through the track or nudge the tempo). For the blue / orange / white colours: Wave › Bands.*
-
-*Technicarr + Xonarr: real vinyl handling — START · STOP with motor spin-up and brake, drop the needle anywhere, CUE lever, scratch the record forwards and backwards, ±8 / ±16 pitch (+ towards you), 33 / 45, strobe dots, crackle. Hot cues and SYNC still work (the arm jumps).*
-
-*Xonarr + Deckarr: 4-band EQ, two VCF filters (HPF / BPF / LPF, resonance, frequency, crunch) assigned per channel, X / OFF / Y crossfader assign.*
 
 ## Your Traktor library, anywhere
 

@@ -68,15 +68,15 @@ Pour t'entraîner sur le matériel que tu vas jouer : le même moteur, plusieurs
 
 ![Xonarr + Deckarr](docs/look-xonarr.jpg)
 
+*Xonarr + Deckarr : EQ 4 bandes, deux filtres VCF (HPF / BPF / LPF, résonance, fréquence, crunch) affectés voie par voie, affectation du crossfader X / OFF / Y.*
+
 ![Technicarr + Xonarr](docs/look-technicarr.jpg)
+
+*Technicarr + Xonarr : un vrai vinyle — START · STOP avec la montée en vitesse et le frein du moteur, le diamant posé où on veut, levier CUE, scratch avant et arrière, pitch ±8 / ±16 (+ vers soi), 33 / 45, points du stroboscope, craquements. Hot cues et SYNC marchent toujours (le bras saute).*
 
 ![Rekordarr](docs/look-rekordarr.jpg)
 
 *Rekordarr : la disposition 2 decks d'un logiciel de préparation — les deux formes d'onde zoomées l'une sous l'autre sur toute la largeur (mesures restantes en haut à droite), un bandeau par deck (temps restant au dixième, temps écoulé, BEAT SYNC, MASTER), hot cues A à H avec leur temps, loop / beat jump avec taille réglable, CUE et PLAY ronds, jog avec le BPM et le tempo (glisser pour se déplacer ou pousser le tempo). Pour les couleurs bleu / orange / blanc : Onde › Bandes.*
-
-*Technicarr + Xonarr : un vrai vinyle — START · STOP avec la montée en vitesse et le frein du moteur, le diamant posé où on veut, levier CUE, scratch avant et arrière, pitch ±8 / ±16 (+ vers soi), 33 / 45, points du stroboscope, craquements. Hot cues et SYNC marchent toujours (le bras saute).*
-
-*Xonarr + Deckarr : EQ 4 bandes, deux filtres VCF (HPF / BPF / LPF, résonance, fréquence, crunch) affectés voie par voie, affectation du crossfader X / OFF / Y.*
 
 ## Ta bibliothèque Traktor, partout
 
